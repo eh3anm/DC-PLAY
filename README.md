@@ -1,15 +1,16 @@
 <div align="center">
 
-# 🎮 DC-PLAY — Iterated Prisoner's Dilemma (D/C Game)
+# 🧠 DC-PLAY v3.0 — Adaptive AI & Game Theory Lab
 
-**A modular, terminal-based Iterated Prisoner's Dilemma game supporting Player vs Player, Player vs AI, and AI vs AI simulations.**
+**An intelligent Iterated Prisoner's Dilemma (D/C) platform featuring Bayesian Opponent Inference, Tabular Q-Learning RL, 2nd-Order Markov Prediction, 10×10 Axelrod Tournaments, Evolutionary Replicator Dynamics, and an interactive bilingual Web Lab + CLI — with zero external dependencies.**
 
-**بازی ترمینالی معمای زندانی تکرارشونده (قیچی / کاغذ) با پشتیبانی از حالت‌های بازیکن در برابر بازیکن، بازیکن در برابر هوش مصنوعی و هوش مصنوعی در برابر هوش مصنوعی.**
+**آزمایشگاه هوشمند نظریه بازی‌ها و معمای زندانی تکرارشونده (قیچی / کاغذ) با استنتاج بیزی، یادگیری تقویتی Q-Learning، پیش‌بین زنجیره مارکوف، تورنمنت اکسلراد ۱۰×۱۰، شبیه‌سازی تکاملی و رابط وب تعاملی دوزبانه — بدون نیاز به هیچ کتابخانه خارجی.**
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Version](https://img.shields.io/badge/Version-3.0.0-0F766E?style=for-the-badge)](pyproject.toml)
+[![AI Agents](https://img.shields.io/badge/AI%20Agents-10%20Strategies-C2410C?style=for-the-badge)](dc_game/strategies.py)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Standard%20Library-171A21?style=for-the-badge)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-2.0.0-0EA5E9?style=for-the-badge)](pyproject.toml)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Standard%20Library-8B5CF6?style=for-the-badge)](pyproject.toml)
 
 [English](#-english-documentation) • [فارسی](#-مستندات-فارسی)
 
@@ -20,17 +21,20 @@
 ## 📸 Visual Showcase / پیش‌نمایش تصویری
 
 <p align="center">
-  <img src="assets/screenshots/aivai-simulation.png" alt="DC-PLAY AI vs AI Simulation" width="88%" />
+  <img src="assets/screenshots/web-arena.png" alt="DC-PLAY Interactive Web Arena with Live Bayesian AI Brain Telemetry" width="90%" />
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/pvai-gameplay.png" alt="DC-PLAY Player vs AI Gameplay" width="88%" />
+  <img src="assets/screenshots/web-tournament.png" alt="DC-PLAY 10x10 Axelrod Tournament Leaderboard & Heatmap" width="90%" />
 </p>
 
 <details>
-  <summary>🧪 View Automated Test Suite Output / مشاهده خروجی تست‌های خودکار</summary>
+  <summary>🧬 View Evolutionary Replicator Dynamics & CLI Tournament / مشاهده شبیه‌سازی تکاملی و خروجی ترمینال</summary>
   <p align="center">
-    <img src="assets/screenshots/test-suite.png" alt="DC-PLAY Unit Tests" width="88%" />
+    <img src="assets/screenshots/web-evolution.png" alt="Evolutionary Replicator Dynamics Chart" width="90%" />
+  </p>
+  <p align="center">
+    <img src="assets/screenshots/cli-tournament.png" alt="CLI Axelrod Tournament Output" width="88%" />
   </p>
 </details>
 
@@ -40,69 +44,40 @@
 
 ### Overview & Key Features
 
-**DC-PLAY** is an interactive CLI implementation of the **Iterated Prisoner's Dilemma** (locally inspired by *Defect / Cooperate* — *Scissors `D` / Paper `C`*). Players or AI agents make simultaneous choices across configurable games and rounds to maximize their cumulative score.
+**DC-PLAY v3.0** upgrades the classic *Defect (`D` / Scissors) vs. Cooperate (`C` / Paper)* game into a complete **Game Theory & Adaptive AI Research Lab** accessible via both a modern **interactive local Web UI (`--web`)** and a rich **CLI**.
 
-- **Three Game Modes:**
-  - **Player vs Player (PvP):** Hidden prompt input via `getpass` so players cannot see each other's moves on a shared terminal.
-  - **Player vs AI (PvAI):** Play against an AI agent using fair simultaneous move resolution (AI decides solely from previous rounds).
-  - **AI vs AI (AIvAI):** Simulate strategy matchups automatically with optional deterministic seeds (`--seed`).
-- **Built-in AI Strategies:**
-  - `tit_for_tat`: Starts with Cooperate (`C`) and mirrors the opponent's previous move.
-  - `opportunistic`: Opens with Defect (`D`), then cooperates unless the opponent cooperates twice consecutively.
-- **Payoff Matrix:**
-
-| Player 1 \ Player 2 | `C` (Cooperate / کاغذ) | `D` (Defect / قیچی) |
-| :--- | :---: | :---: |
-| **`C` (Cooperate / کاغذ)** | `+3` / `+3` | `0` / `+5` |
-| **`D` (Defect / قیچی)** | `+5` / `0` | `+1` / `+1` |
-
-- **Structured Match Logging:** Records per-round winners (`winner_log.txt`), match totals (`total_score.txt`), and structured JSONL match history (`match_history.jsonl`) in `logs/`.
-- **Zero External Dependencies:** Built cleanly with the Python 3.10+ standard library and backed by a `unittest` test suite.
-
-### Tech Stack
-
-- **Language:** Python 3.10+ (`dataclasses`, `enum`, `argparse`, `unittest`, `pathlib`, `json`, `getpass`)
-- **Packaging:** `pyproject.toml` (`setuptools`)
+- **10 Built-in AI Agents (Adaptive + Classical):**
+  - `bayesian_meta` (**Bayesian Meta-Reasoner**): Maintains live posterior probabilities over 6 opponent archetypes via Bayes' rule, measures Shannon entropy in bits, and computes a discounted multi-step best response.
+  - `q_learning` (**Tabular Q-Learning RL Agent**): Learns state-action $Q(s,a)$ values online using Bellman updates and decaying $\epsilon$-greedy exploration.
+  - `markov_predictor` (**2nd-Order Markov Chain Predictor**): Estimates $P(\text{opponent next} \mid \text{last 2 joint rounds})$ with Laplace smoothing and balances immediate payoff against future cooperation value.
+  - `generous_tft` (**Generous Tit-for-Tat**) & `gradual` (**Gradual Escalator**): Noise-resilient reciprocal strategies that break accidental retaliation spirals.
+  - `tit_for_tat`, `pavlov` (*Win-Stay, Lose-Shift*), `grim_trigger`, `opportunistic`, and `random`.
+- **Interactive Bilingual Web Arena (`python3 main.py --web`):**
+  - Play live rounds against any AI with real-time **AI Brain Telemetry** (live Bayesian belief bars, Q-table snapshot, or Markov cooperation probability) and cumulative score sparklines.
+  - Run **10×10 Axelrod Round-Robin Tournaments** with interactive pairwise payoff heatmaps.
+  - Simulate **Evolutionary Replicator Dynamics** across generations and watch dominant strategies emerge.
+  - Instant **English (LTR) / Persian (RTL)** switcher.
+- **Noisy Channel Simulation (`--noise`):** Simulate real-world miscommunication where moves flip probabilistically ($0\%$ to $50\%$).
+- **Zero External Dependencies:** Powered exclusively by Python 3.10+ standard library + backed by 11 automated `unittest` tests.
 
 ### Getting Started
-
-#### Prerequisites
-- Python **3.10** or higher
-
-#### Installation & Running Locally
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/eh3anm/DC-PLAY.git
 cd DC-PLAY
 
-# 2. Run interactively (no external packages required)
-python3 main.py
+# 2. Launch the Interactive Web Game Theory Lab
+python3 main.py --web
+# Open http://127.0.0.1:8765
 
-# Or run as a Python module
-python3 -m dc_game
-```
+# 3. Or run CLI modes directly
+python3 main.py --list-agents
+python3 main.py --mode tournament --rounds 40 --noise 0.05
+python3 main.py --mode evolve --generations 30
+python3 main.py --mode aivai --games 2 --rounds 8 --ai1 bayesian_meta --ai2 q_learning --no-pause
 
-Optional editable install to register the `dc-play` CLI command:
-
-```bash
-pip install -e .
-dc-play
-```
-
-### Usage Examples
-
-```bash
-# Interactive mode (prompts for games, rounds, and mode)
-python3 main.py
-
-# Run an AI vs AI tournament (2 games × 5 rounds) without pausing
-python3 main.py --mode aivai --games 2 --rounds 5 --ai1 tit_for_tat --ai2 opportunistic --no-pause
-
-# Play against the Tit-for-Tat AI for 1 game of 5 rounds
-python3 main.py --mode pvai --games 1 --rounds 5 --ai2 tit_for_tat
-
-# Run the automated unit test suite
+# 4. Run the automated test suite
 python3 -m unittest discover -s tests -v
 ```
 
@@ -110,23 +85,19 @@ python3 -m unittest discover -s tests -v
 
 ```text
 DC-PLAY/
-├── assets/
-│   └── screenshots/
-│       ├── aivai-simulation.png
-│       ├── pvai-gameplay.png
-│       └── test-suite.png
+├── assets/screenshots/        # Web Lab & CLI showcase screenshots
 ├── dc_game/
-│   ├── __init__.py       # Package exports & version
-│   ├── __main__.py       # `python -m dc_game` entry point
-│   ├── cli.py            # Interactive CLI, flags & ANSI scoreboard
-│   ├── engine.py         # Payoff matrix, enums & simultaneous round engine
-│   ├── storage.py        # UTF-8 & JSONL match logging
-│   └── strategies.py     # Tit-for-Tat & Opportunistic AI strategies
-├── tests/
-│   └── test_dc_game.py   # Unit tests for rules, fairness & logging
-├── main.py               # Top-level executable script
-├── pyproject.toml        # Project metadata & CLI entry point
-├── LICENSE               # MIT License
+│   ├── static/index.html      # Zero-dependency bilingual Web Lab UI
+│   ├── cli.py                 # CLI runner, tournament & evolution tables
+│   ├── engine.py              # Payoff matrix, noise engine & telemetry
+│   ├── storage.py             # UTF-8 & JSONL match logging
+│   ├── strategies.py          # 10 AI agents (Bayesian, Q-Learning, Markov, Classical)
+│   ├── tournament.py          # Axelrod round-robin & replicator dynamics
+│   └── web.py                 # Local HTTP server & JSON REST API
+├── tests/test_dc_game.py      # Unit & Web API integration tests
+├── main.py
+├── pyproject.toml
+├── LICENSE                    # MIT License
 └── README.md
 ```
 
@@ -138,46 +109,37 @@ DC-PLAY/
 
 ### معرفی و ویژگی‌های کلیدی
 
-پروژه **DC-PLAY** پیاده‌سازی ماژولار و ترمینالی از **معمای زندانی تکرارشونده (Iterated Prisoner's Dilemma)** با نمادهای **قیچی (`D` / خیانت)** و **کاغذ (`C` / همکاری)** است. در هر راند، بازیکنان یا عوامل هوشمند به‌صورت هم‌زمان تصمیم می‌گیرند تا بیشترین امتیاز را کسب کنند.
+نسخه سوم **DC-PLAY** بازی کلاسیک قیچی (`D` / خیانت) و کاغذ (`C` / همکاری) را به یک **آزمایشگاه کامل هوش مصنوعی و نظریه بازی‌ها** تبدیل کرده است که هم از طریق **رابط وب تعاملی (`--web`)** و هم از طریق **ترمینال (CLI)** بدون نیاز به هیچ کتابخانه خارجی اجرا می‌شود.
 
-- **سه حالت بازی:**
-  - **بازیکن در برابر بازیکن (PvP):** دریافت مخفی انتخاب‌ها با `getpass` تا بازیکنان روی یک سیستم انتخاب یکدیگر را نبینند.
-  - **بازیکن در برابر هوش مصنوعی (PvAI):** اجرای عادلانه و هم‌زمان (عامل هوشمند فقط حرکات راندهای قبلی را می‌بیند).
-  - **هوش مصنوعی در برابر هوش مصنوعی (AIvAI):** شبیه‌سازی رقابت استراتژی‌ها با امکان تنظیم `seed` برای تکرارپذیری نتایج.
-- **استراتژی‌های هوشمند داخلی:**
-  - `tit_for_tat`: با همکاری (`C`) شروع می‌کند و سپس آخرین حرکت حریف را تکرار می‌کند.
-  - `opportunistic`: با قیچی (`D`) شروع می‌کند، سپس همکاری می‌کند و تنها زمانی دوباره قیچی می‌آورد که حریف دو بار پشت سر هم کاغذ آورده باشد.
-- **قوانین امتیازدهی:**
-  - هر دو قیچی (`D` در برابر `D`): **۱ امتیاز** برای هر بازیکن.
-  - هر دو کاغذ (`C` در برابر `C`): **۳ امتیاز** برای هر بازیکن.
-  - یک قیچی و یک کاغذ (`D` در برابر `C`): **۵ امتیاز** برای قیچی و **۰ امتیاز** برای کاغذ.
-- **ثبت لاگ ساختاریافته:** ذخیره نتایج راندها و مسابقات در پوشه `logs/` شامل فایل‌های `winner_log.txt`، `total_score.txt` و `match_history.jsonl`.
-- **بدون نیاز به کتابخانه خارجی:** نوشته‌شده با کتابخانه استاندارد پایتون ۳.۱۰+ همراه با تست‌های واحد خودکار.
-
-### فناوری‌های استفاده‌شده
-
-- **زبان برنامه‌نویسی:** Python 3.10+ (`dataclasses`, `enum`, `argparse`, `unittest`, `pathlib`, `json`, `getpass`)
-- **بسته‌بندی پروژه:** `pyproject.toml` (`setuptools`)
+- **۱۰ عامل هوش مصنوعی (تطبیقی + کلاسیک):**
+  - **استنتاج بیزی (`bayesian_meta`):** پس از هر راند با قانون بیز احتمال الگوی رفتاری حریف را میان ۶ مدل مختلف به‌روزرسانی کرده و بهترین پاسخ چندمرحله‌ای را انتخاب می‌کند.
+  - **یادگیری تقویتی (`q_learning`):** عامل Q-Learning جدولی که با معادله بلمن ارزش حالت-عمل را در حین بازی یاد می‌گیرد.
+  - **پیش‌بین زنجیره مارکوف (`markov_predictor`):** الگوی حرکت حریف را با زنجیره مارکوف مرتبه ۲ و هموارسازی لاپلاس مدل‌سازی می‌کند.
+  - **استراتژی‌های مقاوم به نویز و کلاسیک:** `generous_tft`، `gradual`، `tit_for_tat`، `pavlov`، `grim_trigger`، `opportunistic` و `random`.
+- **رابط وب تعاملی دوزبانه (`python3 main.py --web`):**
+  - رقابت زنده با هر ۱۰ عامل همراه با نمایشگر **تله‌متری ذهن هوش مصنوعی** (نمودار باورهای بیزی، جدول Q و احتمال همکاری).
+  - اجرای **تورنمنت ۱۰×۱۰ اکسلراد** همراه با جدول رده‌بندی و نقشه حرارتی امتیازهای زوجی.
+  - شبیه‌سازی **پویایی تکاملی (Replicator Dynamics)** در طول نسل‌ها و مشاهده غلبه استراتژی‌های پایدار.
+- **شبیه‌سازی نویز کانال (`--noise`):** بررسی اثر خطای تصادفی در انتخاب حرکت‌ها روی همکاری و بخشش استراتژی‌ها.
 
 ### راه‌اندازی و اجرا
-
-#### پیش‌نیازها
-- پایتون نسخه **3.10** یا بالاتر
 
 </div>
 
 ```bash
-# کلون کردن مخزن
+# ۱. کلون کردن مخزن
 git clone https://github.com/eh3anm/DC-PLAY.git
 cd DC-PLAY
 
-# اجرای تعاملی بازی
-python3 main.py
+# ۲. اجرای آزمایشگاه وب تعاملی
+python3 main.py --web
+# سپس آدرس http://127.0.0.1:8765 را باز کنید
 
-# اجرای شبیه‌سازی هوش مصنوعی در برابر هوش مصنوعی
-python3 main.py --mode aivai --games 2 --rounds 5 --ai1 tit_for_tat --ai2 opportunistic --no-pause
+# ۳. اجرای تورنمنت اکسلراد و شبیه‌سازی تکاملی در ترمینال
+python3 main.py --mode tournament --rounds 40 --noise 0.05
+python3 main.py --mode evolve --generations 30
 
-# اجرای تست‌های واحد
+# ۴. اجرای تست‌های خودکار
 python3 -m unittest discover -s tests -v
 ```
 
