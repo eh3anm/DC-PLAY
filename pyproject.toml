@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dc-play"
+version = "2.0.0"
+description = "Iterated Prisoner's Dilemma (Defect/Cooperate) CLI game with PvP, PvAI, and AIvAI modes."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Ehsan Khodadust", email = "139962159+eh3anm@users.noreply.github.com" }
+]
+dependencies = []
+
+[project.scripts]
+dc-play = "dc_game.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dc_game*"]
